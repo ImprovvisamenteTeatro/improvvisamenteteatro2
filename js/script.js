@@ -1,3 +1,17 @@
+// ── DATA DELL'OPEN DAY: SI CAMBIA SOLO QUI ───────────────────
+// Scrivi la data come anno-mese-giorno e il testo da mostrare. Esempio:
+//   var OPEN_DAY = { data: '2027-01-24', testo: '24 gennaio 2027, ore 18:00, Spazio OIT' };
+// Senza data, o quando il giorno è passato, il sito mostra da solo "Prossima data in arrivo".
+var OPEN_DAY = { data: '', testo: '' };
+(function(){
+  function mostra(){
+    var fine = OPEN_DAY.data ? new Date(OPEN_DAY.data + 'T23:59:59') : null;
+    if (!fine || isNaN(fine) || fine < new Date() || !OPEN_DAY.testo) return;
+    document.querySelectorAll('.od-data').forEach(function(el){ el.textContent = OPEN_DAY.testo; });
+  }
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mostra) : mostra();
+})();
+
 // Antonio bio hover
 (function(){function initRobertaHover(){var card=document.getElementById(`roberta-card`),modal=document.getElementById(`roberta-modal`);if(!(!card||!modal)){var timer;card.addEventListener(`mouseenter`,function(){clearTimeout(timer),modal.style.setProperty(`display`,`flex`,`important`)}),card.addEventListener(`mouseleave`,function(e){
 // Check if mouse moved to the modal
@@ -8,7 +22,7 @@ document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,ini
 var overlay=document.getElementById('view-overlay');
 if(overlay){overlay.classList.add('active');setTimeout(function(){overlay.classList.remove('active');},250);}
 // Hide ALL views
-[`site-view`,`corsi-view`,`accademia-view`,`chisiamo-view`,`eventi-view`,`b2b-view`,`corso-view`,`corso-view-extra`,`pf-view`,`openday-view`,`contatti-view`,`gallery-view`,`metodo-view`].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty(`display`,`none`,`important`);el.classList.add(`spa-hidden`);}});
+[`site-view`,`corsi-view`,`accademia-view`,`chisiamo-view`,`eventi-view`,`b2b-view`,`corso-view`,`corso-view-extra`,`openday-view`,`contatti-view`,`gallery-view`,`metodo-view`].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty(`display`,`none`,`important`);el.classList.add(`spa-hidden`);}});
 // Show target
 var target=document.getElementById(v+`-view`);
 if(target){target.style.setProperty(`display`,`block`,`important`);target.classList.remove(`spa-hidden`);}
@@ -22,9 +36,10 @@ document.body.style.overflow=``;
 // Nav active highlight
 document.querySelectorAll(`.nav-links a`).forEach(function(a){
   a.classList.remove(`nav-active`);
-  (a.getAttribute(`onclick`)||``).indexOf(`showView('`+v+`')`)>-1&&a.classList.add(`nav-active`);
+  (a.getAttribute(`onclick`)||``).indexOf(`showView('`+(v===`corso`?`corsi`:v)+`')`)>-1&&a.classList.add(`nav-active`);
 });
 window.scrollTo(0,0);
+document.body.classList.toggle('vista-corso',v==='corso'||v==='openday');
 if (window.__triggerReveal) window.__triggerReveal();
 // Deep link: aggiorna l'URL con la sezione corrente, così si può linkare
 // o condividere direttamente una sezione (es. sito.it/#corsi) e il tasto
@@ -40,8 +55,7 @@ if (!window.__spaSuppressPush) {
 function toggleMenu(){var menu=document.getElementById(`mobileMenu`),ham=document.getElementById(`hamburger`);!menu||!ham||(menu.style.display===`flex`?(menu.classList.remove(`open`),ham.classList.remove(`open`),ham.setAttribute(`aria-expanded`,`false`),document.body.style.overflow=``,setTimeout(function(){menu.style.display=`none`},280)):(menu.style.display=`flex`,requestAnimationFrame(function(){menu.classList.add(`open`)}),ham.classList.add(`open`),ham.setAttribute(`aria-expanded`,`true`),document.body.style.overflow=`hidden`))}
 // Close menu when clicking outside
 document.addEventListener(`click`,function(e){var nav=document.getElementById(`navLinks`),ham=document.getElementById(`hamburger`);!nav||!ham||nav.classList.contains(`open`)&&!nav.contains(e.target)&&!ham.contains(e.target)&&(nav.classList.remove(`open`),ham.classList.remove(`open`),document.body.style.overflow=``)});
-;
-(function(){var btn=document.getElementById(`pf-main-btn`),tip=document.getElementById(`pf-tooltip`),wrap=document.getElementById(`pf-btn-wrapper`);!btn||!tip||!wrap||(wrap.addEventListener(`mouseenter`,function(){var r=wrap.getBoundingClientRect(),margin=12,w=Math.min(320,window.innerWidth-margin*2);tip.style.width=w+`px`,tip.style.top=r.bottom+8+`px`,tip.style.left=window.innerWidth-w-margin+`px`,tip.style.display=`block`}),wrap.addEventListener(`mouseleave`,function(){tip.style.display=`none`}))})();
+
 ;
 (function(){function animateCounters(){document.querySelectorAll(`#about-stats-box .about-num[data-target]`).forEach(function(el){var target=parseInt(el.getAttribute(`data-target`)),suffix=el.getAttribute(`data-suffix`)||``,duration=1800,start=null,startVal=0;function easeOut(t){return 1-(1-t)**3}function step(ts){start||=ts;var elapsed=ts-start,progress=Math.min(elapsed/duration,1);el.textContent=Math.round(startVal+easeOut(progress)*(target-startVal))+suffix,progress<1?requestAnimationFrame(step):el.textContent=target+suffix}requestAnimationFrame(step)})}
 // Trigger when box enters viewport
@@ -81,12 +95,14 @@ var box=document.getElementById(`about-stats-box`);if(box){var triggered=!1,obs=
 })();
 
 // ── HIGHLIGHT COURSE SECTION ─────────────────────────
-function showCorsoAnchor(id){
-  showView('corsi');
-  setTimeout(function(){
+// Apre la pagina "Orari e prezzi" e, se indicato, scorre al corso richiesto
+function showCorso(id){
+  var v = document.getElementById('corso-view-extra');
+  if(v.classList.contains('spa-hidden')) showView('corso');
+  if(id) setTimeout(function(){
     var el = document.getElementById(id);
     if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
-  }, 200);
+  }, 120);
 }
 
 ;
@@ -126,54 +142,51 @@ window.showView = function(view){
 })();
 ;
 
-document.addEventListener('submit', function(e) {
-  var f = e.target;
-  var formId = f.id;
-  var formName = f.getAttribute('name');
-
-  // ── OPEN DAY ──
-  if (formId === 'od-form' || formName === 'open-day-booking') {
-    e.preventDefault();
-    if (window.dataLayer) window.dataLayer.push({event:'generate_lead',lead_type:'open_day'});
-    var el = document.getElementById('od-form'); if (el) el.style.display = 'none';
-    var hdr = document.getElementById('form-box-header'); if (hdr) hdr.style.display = 'none';
-    var suc = document.getElementById('od-success'); if (suc) suc.style.display = 'block';
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()}).catch(function(){});
+// ── MODULI (Netlify Forms) ───────────────────────────────────
+// Il messaggio "ricevuto" compare solo se l'invio è andato davvero a buon fine.
+// In caso di errore i dati restano nel modulo e la persona può riprovare o scrivere su WhatsApp.
+(function(){
+  var MODULI = {
+    'open-day-booking': { lead:'open_day', ok:'od-success', nascondi:['form-box-header'] },
+    'brochure-request': { lead:'brochure', ok:'brochure-success', nascondi:['brochure-form-header'], errore:'brochure-err' },
+    'b2b-lead':         { lead:'b2b', ok:'b2b-form-success', nascondi:[] }
+  };
+  function scaricaBrochure(){
+    var a = document.createElement('a');
+    a.href = '/brochure-improvvisamenteteatro.pdf';
+    a.download = 'Brochure-Improvvisamente-Teatro-2026-27.pdf';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
-
-  // ── BROCHURE ──
-  if (formId === 'brochure-form' || formName === 'brochure-request') {
+  document.addEventListener('submit', function(e){
+    var f = e.target, nome = f.getAttribute('name'), m = MODULI[nome];
+    if (!m) return;
     e.preventDefault();
-    var nome = f.querySelector('[name=nome]');
-    var email = f.querySelector('[name=email]');
-    var err = document.getElementById('brochure-err');
-    if (!nome || !nome.value.trim() || !email || !email.value.trim()) {
-      if (err) { err.textContent = 'Nome e email sono obbligatori.'; err.style.display = 'block'; }
-      return;
-    }
-    if (err) err.style.display = 'none';
-    if (window.dataLayer) window.dataLayer.push({event:'generate_lead',lead_type:'brochure'});
-    var hdr = document.getElementById('brochure-form-header'); if (hdr) hdr.style.display = 'none';
-    f.style.display = 'none';
-    var suc = document.getElementById('brochure-success'); if (suc) suc.style.display = 'block';
-    setTimeout(function(){
-      var a = document.createElement('a');
-      a.href = '/brochure-improvvisamenteteatro.pdf';
-      a.download = 'Brochure-Improvvisamente-Teatro-2026-27.pdf';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    }, 500);
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()}).catch(function(){});
-  }
-
-  // ── B2B ──
-  if (formId === 'b2b-main-form' || formName === 'b2b-lead') {
-    e.preventDefault();
-    if (window.dataLayer) window.dataLayer.push({event:'generate_lead',lead_type:'b2b'});
-    f.style.display = 'none';
-    var suc = document.getElementById('b2b-form-success'); if (suc) suc.style.display = 'block';
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: new URLSearchParams(new FormData(f)).toString()}).catch(function(){});
-  }
-});
+    if (f.dataset.invio === '1') return;
+    var err = m.errore ? document.getElementById(m.errore) : f.querySelector('.form-errore');
+    var btn = f.querySelector('button[type=submit]') || f.querySelector('button');
+    function messaggio(html){ if (err) { err.innerHTML = html; err.hidden = !html; err.style.display = html ? 'block' : 'none'; } }
+    messaggio('');
+    f.dataset.invio = '1';
+    var testo = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Invio in corso…'; }
+    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(f)).toString() })
+      .then(function(r){
+        if (!r.ok) throw new Error('invio non riuscito: ' + r.status);
+        if (window.dataLayer) window.dataLayer.push({event:'generate_lead', lead_type:m.lead});
+        f.style.display = 'none';
+        m.nascondi.forEach(function(id){ var x = document.getElementById(id); if (x) x.style.display = 'none'; });
+        var ok = document.getElementById(m.ok); if (ok) ok.style.display = 'block';
+        if (nome === 'brochure-request') scaricaBrochure();
+      })
+      .catch(function(){
+        messaggio('Non siamo riusciti a inviare la richiesta. Riprova tra poco oppure <a href="https://wa.me/393401578545" target="_blank" rel="noopener">scrivici su WhatsApp</a>.');
+      })
+      .then(function(){
+        f.dataset.invio = '';
+        if (btn) { btn.disabled = false; btn.innerHTML = testo; }
+      });
+  });
+})();
 
 // ── MASTERCLASS TABS (Cinema / Teatro / Comunicazione) ──
 function showMasterclassCat(cat) {
@@ -191,7 +204,7 @@ function showMasterclassCat(cat) {
 // direttamente a quella sezione, invece che sempre alla home. Gestisce
 // anche il tasto Indietro/Avanti del browser.
 (function(){
-  var validViews = ['site','corsi','accademia','chisiamo','eventi','b2b','corso','pf','openday','contatti','gallery','metodo'];
+  var validViews = ['site','corsi','accademia','chisiamo','eventi','b2b','corso','openday','contatti','gallery','metodo'];
 
   function viewFromHash(){
     var h = (location.hash || '').replace('#', '');

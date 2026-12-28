@@ -388,3 +388,13 @@ sito (es. "I Corsi"), invece che sempre la home page.
   sezione inesistente (torna alla home senza errori). Rieseguita anche
   la suite completa (menu mobile + 8 viste + bolle): nessun errore
   JavaScript, nessuna regressione.
+
+**28 dicembre 2026: pagina più leggera, prezzi raggiungibili, contenuti aggiornati**
+- Le 21 immagini erano di nuovo incorporate in `index.html`: riportate in `images/`. Non incollare mai immagini base64 nella pagina.
+- Caratteri ospitati in `fonts/`, senza chiamate a Google Fonts.
+- Pagina `#corso` rifatta: "Orari e prezzi 2026-27", dati presi dalla brochure 2026-27. Si apre con `showCorso()` o `showCorso('id-del-corso')`.
+- **La data dell'Open Day si cambia in un solo punto: prima riga utile di `js/script.js` (`OPEN_DAY`).** Se manca o è passata, il sito mostra "Prossima data in arrivo".
+- Moduli: il messaggio di conferma compare solo se l'invio riesce, altrimenti c'è un avviso con WhatsApp.
+- Rimossa la vecchia area allievi dimostrativa (`pf-view`): ora esiste il Camerino.
+- Dati per Google corretti, `robots.txt` e `sitemap.xml` creati.
+- Se cambi `css/` o `js/`, cambia anche il numero `?v=` in `index.html`, altrimenti i visitatori vedono la versione vecchia.

@@ -8717,3 +8717,71 @@ to {
     transform: none !important;
   }
 }
+
+/* ── Caratteri ospitati dal sito ── */
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:Cormorant;src:url(../fonts/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../fonts/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../fonts/nunito-sans-italic.woff2) format("woff2");font-weight:200 1000;font-style:italic;font-display:swap}
+/* ── Orari e prezzi ── */
+#corso-view-extra{--c:#78e08a;--ct:120,224,138;color:#f0f4ff}
+#corso-view-extra section{scroll-margin-top:70px}
+#corso-view-extra h2{font-family:Cormorant,serif;font-weight:700;line-height:1.1;font-size:clamp(2rem,4vw,3rem);margin:0 0 14px;color:#f0f4ff}
+#corso-view-extra h2 em{color:#78e08a}
+.px-testa{background:linear-gradient(160deg,#07073c,#030316);padding:clamp(48px,7vw,84px) clamp(16px,6vw,60px) clamp(36px,5vw,56px)}
+.px-solo{max-width:1000px;margin:0 auto}
+.px-testa .px-solo>p,.px-corso p{color:rgba(240,244,255,.75);font-size:.98rem;line-height:1.7;max-width:640px;margin:0 0 24px}
+.px-tag{display:inline-block;letter-spacing:.16em;text-transform:uppercase;font-size:.7rem;font-weight:700;color:var(--c,#78e08a);border:1px solid rgba(var(--ct,120,224,138),.4);border-radius:3px;padding:5px 12px;margin-bottom:16px}
+.px-tab{border:1px solid rgba(120,224,138,.22);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.03);margin:8px 0 18px}
+.px-r{display:grid;grid-template-columns:1.5fr 1.5fr .7fr .7fr;gap:16px;align-items:center;padding:14px 22px;color:#f0f4ff;text-decoration:none;font-size:.95rem;border-top:1px solid rgba(255,255,255,.07);transition:background .2s}
+.px-r:first-child{border-top:0}
+a.px-r:hover,a.px-r:focus-visible{background:rgba(120,224,138,.09)}
+.px-h{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,244,255,.6);background:rgba(255,255,255,.04)}
+.px-r b{display:block;font-weight:700}.px-r small{color:rgba(240,244,255,.62);font-size:.8rem}
+.px-r span:nth-child(n+3){text-align:right}.px-p{color:#78e08a;font-weight:800;font-variant-numeric:tabular-nums}
+.px-h .px-p,.px-h span{color:inherit}
+.px-nota{font-size:.86rem!important;color:rgba(240,244,255,.65)!important;margin:0!important}
+.px-corso{background:#030316;padding:clamp(48px,6vw,76px) clamp(16px,6vw,60px)!important;border-top:1px solid rgba(255,255,255,.06)}
+.px-corso.px-alt{background:#07073c}
+.px-corallo{--c:#f76152!important;--ct:247,97,82!important}.px-cielo{--c:#5cc9f5!important;--ct:92,201,245!important}.px-viola{--c:#a78bfa!important;--ct:167,139,250!important}
+.px-g{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,60px);align-items:start}
+.px-corso ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.px-corso li{position:relative;padding-left:22px;color:rgba(240,244,255,.8);font-size:.93rem;line-height:1.5}
+.px-corso li:before{content:"◆";position:absolute;left:0;top:.35em;font-size:.6rem;color:var(--c)}
+.px-box{background:rgba(255,255,255,.045);border:1px solid rgba(var(--ct),.28);border-radius:12px;padding:clamp(20px,3vw,28px)}
+.px-box h3{font-family:Cormorant,serif;font-size:1.5rem;font-weight:700;margin:0 0 8px;color:#f0f4ff}
+.px-quota{font-family:Cormorant,serif;font-size:2.5rem;font-weight:700;line-height:1;color:#f0f4ff;font-variant-numeric:lining-nums}.px-quota small{font-size:1rem;color:rgba(240,244,255,.6);font-weight:500}
+.px-sub{color:rgba(240,244,255,.68);font-size:.88rem;margin:8px 0 18px}
+.px-box dl{margin:0 0 16px;display:grid}
+.px-box dl>div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:.92rem;line-height:1.45}
+.px-box dt{color:rgba(240,244,255,.62)}.px-box dd{margin:0;color:#f0f4ff}
+.px-coppia{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}.px-coppia+.px-nota{margin-bottom:22px!important}
+.px-due{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.px-due .btn-primary{padding:14px 26px;font-size:.8rem;letter-spacing:.08em}
+.px-link{color:var(--c,#78e08a);font-weight:700;font-size:.9rem;text-underline-offset:4px;padding:10px 0}
+.px-fine{background:#030316;border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:clamp(44px,6vw,70px) 20px}.px-fine p{color:rgba(240,244,255,.75);margin:0 0 24px}.px-fine .px-due{justify-content:center}
+.px-banda{background:linear-gradient(100deg,#0b2d4a,#07073c)!important;border-top:1px solid rgba(92,201,245,.35);border-bottom:1px solid rgba(92,201,245,.2);padding:clamp(28px,4vw,44px) clamp(20px,6vw,60px)!important;--c:#5cc9f5;--ct:92,201,245}
+.px-banda-in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:20px 48px;align-items:center}
+.px-banda h2{font-family:Cormorant,serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:#f0f4ff;margin:0 0 8px;line-height:1.15}
+.px-banda p{color:rgba(240,244,255,.78);font-size:.95rem;line-height:1.65;margin:0;max-width:600px}
+.px-banda .px-tag{margin-bottom:12px}
+.px-banda-cta{display:flex;flex-direction:column;align-items:center;gap:6px}.px-banda-cta .btn-primary{padding:14px 26px;font-size:.8rem;letter-spacing:.08em}
+.form-errore{color:#b3261e;background:#fff1ef;border:1px solid #f7b5ad;border-radius:8px;padding:12px 14px;font-size:.88rem;line-height:1.5;text-align:left}
+.form-errore a,#brochure-err a{color:inherit;font-weight:700}
+button:disabled{opacity:.65;cursor:progress!important}
+a:focus-visible,button:focus-visible,.ingresso-card:focus-visible{outline:3px solid #5cc9f5;outline-offset:3px}
+@media(max-width:760px){
+.px-g,.px-coppia,.px-banda-in{grid-template-columns:1fr}
+.px-h{display:none}.px-r{grid-template-columns:1fr auto;gap:3px 14px;padding:14px 16px}
+.px-r span:nth-child(2){grid-row:2;grid-column:1;color:rgba(240,244,255,.75);font-size:.88rem}
+.px-r span:nth-child(3){grid-row:2;grid-column:2;color:rgba(240,244,255,.6);font-size:.84rem}
+.px-r span:nth-child(4){grid-row:1;grid-column:2}
+.px-r b{display:inline;margin-right:8px}
+.px-banda-cta{align-items:flex-start}
+}
+/* ── Linguetta brochure e numeri in home ── */
+@media(min-width:761px){#hero .hero-stats{grid-template-columns:repeat(4,auto)!important;justify-content:start;column-gap:clamp(28px,4vw,56px)!important}}
+@media(max-width:760px){
+a.brochure-tab{writing-mode:horizontal-tb!important;top:auto!important;bottom:14px!important;right:14px!important;transform:none!important;border-radius:999px!important;padding:11px 16px!important;letter-spacing:.04em!important}
+body.vista-corso a.brochure-tab{display:none!important}
+}
